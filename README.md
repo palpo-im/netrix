@@ -1,31 +1,22 @@
-# Robrix: a Rust Matrix client built atop [Robius](https://github.com/project-robius)
+# Netrix: Decentralized Enterprise Collaboration Platform
 
-[![Robrix Matrix Chat](https://img.shields.io/matrix/robius-robrix%3Amatrix.org?server_fqdn=matrix.org&style=flat&logo=matrix&label=Robrix%20Matrix%20Chat&color=B7410E)](https://matrix.to/#/#robius-robrix:matrix.org)
-[![Project Robius Matrix Chat](https://img.shields.io/matrix/robius-general%3Amatrix.org?server_fqdn=matrix.org&style=flat&logo=matrix&label=Project%20Robius%20Matrix%20Chat&color=B7410E)](https://matrix.to/#/#robius:matrix.org)
+> This project is forked from [Robrix](https://github.com/project-robius/robrix), a Matrix client built with Rust and [Makepad](https://github.com/makepad/makepad/).
 
-Robrix is a Matrix chat client written in Rust to exemplify the features of [Project Robius](https://github.com/project-robius), a framework for multi-platform application development in Rust. Robrix is written using the [Makepad UI toolkit](https://github.com/makepad/makepad/).
+## Vision
 
-Check out our most recent talks and presentations for more info:
-  * Robrix: a complex, multi-platform app in Rust for secure chat using Matrix ([Rust China Conf 2025](https://rustcc.cn/2025conf/schedule.html))
-    * Videos: [YouTube link](https://www.youtube.com/watch?v=kB-JdmG5kE4), [BiliBili Link](https://www.bilibili.com/video/BV1XJnjzKEZQ)
-    * Slides:
-      [PowerPoint (13MB)](https://github.com/project-robius/files/blob/6e34bb5a650a42e0e33e47dfb987424fbf58ab8a/GOSIM%20China%202025/Robrix%20Taslk%20GOSIM%20China%20Hangzhou%202025.pptx),
-      [PDF version (13MB)](https://github.com/project-robius/files/blob/6e34bb5a650a42e0e33e47dfb987424fbf58ab8a/GOSIM%20China%202025/Robrix%20Taslk%20GOSIM%20China%20Hangzhou%202025.pdf)
-  * Robrix: a pure Rust multi-platform app for chat and beyond ([GOSIM China 2024](https://china2024.gosim.org/schedules/robrix--a-pure-rust-multi-platform-matrix-client-and-more))
-    * Videos: [YouTube link](https://www.youtube.com/watch?v=DO5C7aITVyU), [BiliBili link](https://www.bilibili.com/video/BV1BxUUYcEy5/)
-    * Slides:
-      [PowerPoint (25MB)](https://github.com/project-robius/files/blob/99bc71ab0eebb0a9ed1aa367253c398ff0622c6f/GOSIM%20China%202024/Robrix%20Talk%20GOSIM%20China%20October%2017%2C%202024.pdf),
-      [PDF version (6MB)](https://github.com/project-robius/files/blob/main/GOSIM%20China%202024/Robrix%20Talk%20GOSIM%20China%20October%2017%2C%202024.pdf)
-  * [An interview about Robrix on Matrix Live!](https://www.youtube.com/watch?v=O_bChwDHE3U)
-  * Robrix: a Matrix chat client and more ([GOSIM Europe 2024](https://europe2024.gosim.org/schedule#fediverse))
-    * Videos: [YouTube link](https://www.youtube.com/watch?v=P8RGF942A5g), [BiliBili link](https://www.bilibili.com/video/BV1oS411N7k6/)
-    * Slides:
-      [PowerPoint (22MB)](https://github.com/project-robius/files/raw/3ac0a9d2e9f3c78ea51b4875abe02d288fa3685f/RustNL%202024%20and%20GOSIM%20Europe%202024/Robrix%20Talk%20GOSIM%20Europe%20May%206,%202024.pptx),
-      [PDF version (16MB)](https://github.com/project-robius/files/blob/3ac0a9d2e9f3c78ea51b4875abe02d288fa3685f/RustNL%202024%20and%20GOSIM%20Europe%202024/Robrix%20Talk%20GOSIM%20Europe%20May%206%2C%202024.pdf)
+Netrix aims to become a **decentralized enterprise collaboration tool** built on the [Matrix](https://matrix.org/) open protocol. Our goals are:
 
+- **Decentralized Architecture** - Enterprises can self-host servers and maintain full data sovereignty
+- **End-to-End Encryption** - Ensuring security and privacy for enterprise communications
+- **Cross-Platform Support** - Available on Windows, macOS, Linux, Android, iOS and more
+- **Open Interoperability** - Based on Matrix protocol, compatible with other Matrix clients
+- **Enterprise Features** - Gradually adding features tailored for enterprise collaboration
 
-> [!NOTE]
-> ▶️  [Click here to see the Robrix project tracker!](https://github.com/orgs/project-robius/projects/4/)
+## Acknowledgments
+
+This project is based on [Robrix](https://github.com/project-robius/robrix). Thanks to the [Project Robius](https://github.com/project-robius) team for their excellent work.
+
+---
 
 
 The following table shows which host systems can currently be used to build Robrix for which target platforms.
