@@ -3,6 +3,7 @@ name = "netrix"
 authors = [
     "Kevin Boos <kevinaboos@gmail.com>",
     "Robius Project Maintainers",
+    "Palpo IM Developers"
 ]
 description = "A Matrix chat client written using Makepad + Robius app dev framework in Rust."
 documentation = "https://docs.rs/netrix"
@@ -12,7 +13,6 @@ keywords = ["matrix", "chat", "client", "netrix", "robius"]
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/palpo-im/netrix"
-version = "0.0.1-pre-alpha-4"
-metadata.makepad-auto-version = "zqpv-Yj-K7WNVK2I8h5Okhho46Q="
+version = "0.0.0"
 
 [dependencies]
