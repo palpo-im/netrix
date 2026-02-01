@@ -3792,6 +3792,7 @@ name = "netrix"
 version = "0.0.1-pre-alpha-4"
 dependencies = [
  "anyhow",
+ "async-trait",
  "aws-lc-rs",
  "bitflags 2.10.0",
  "blurhash",
@@ -4711,6 +4712,7 @@ dependencies = [
  "base64",
  "bytes",
  "encoding_rs",
+ "futures-channel",
  "futures-core",
  "futures-util",
  "h2",

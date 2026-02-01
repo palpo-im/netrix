@@ -75,11 +75,13 @@ reqwest = { version = "0.12", default-features = false, features = [
     "json",
     "stream",
     "charset",
+    "blocking",
     "http2",
     "macos-system-configuration",
 ] }
 thiserror = "2.0.16"
 uuid = { version = "1.18.1", features = ["v4"] }
+async-trait = "0.1.89"
 
 
 [features]
