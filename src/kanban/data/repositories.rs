@@ -1,6 +1,4 @@
-//! 看板数据仓储层
-//!
-//! 实现与 Matrix SDK 的交互，提供看板、列表、卡片的数据操作
+
 
 use makepad_widgets::log;
 use matrix_sdk::{ruma::RoomId, Client};
@@ -9,7 +7,6 @@ use std::sync::Arc;
 use tokio::sync::Mutex;
 use crate::kanban::data::models::{KanbanBoard, KanbanList, KanbanCard, CardDueDate};
 
-/// 看板仓储 trait
 #[async_trait::async_trait]
 pub trait BoardRepositoryTrait {
     async fn create_board(
@@ -29,7 +26,6 @@ pub trait BoardRepositoryTrait {
     async fn get_boards(&self, client: &Client) -> Result<Vec<KanbanBoard>>;
 }
 
-/// 列表仓储 trait
 #[async_trait::async_trait]
 pub trait ListRepositoryTrait {
     async fn create_list(&self, board_id: &RoomId, name: &str) -> Result<KanbanList>;
@@ -43,7 +39,6 @@ pub trait ListRepositoryTrait {
     async fn move_list(&self, board_id: &RoomId, list_id: &str, new_position: f64) -> Result<()>;
 }
 
-/// 卡片仓储 trait
 #[async_trait::async_trait]
 pub trait CardRepositoryTrait {
     async fn create_card(
@@ -71,7 +66,6 @@ pub trait CardRepositoryTrait {
     async fn get_cards(&self, board_id: &RoomId, list_id: &str) -> Result<Vec<KanbanCard>>;
 }
 
-/// 看板更新请求
 #[derive(Debug, Clone, Default)]
 pub struct BoardUpdateRequest {
     pub name: Option<String>,
@@ -80,14 +74,12 @@ pub struct BoardUpdateRequest {
     pub background_image: Option<Option<String>>,
 }
 
-/// 列表更新请求
 #[derive(Debug, Clone, Default)]
 pub struct ListUpdateRequest {
     pub name: Option<String>,
     pub archived: Option<bool>,
 }
 
-/// 卡片更新请求
 #[derive(Debug, Clone, Default)]
 pub struct CardUpdateRequest {
     pub title: Option<String>,
@@ -99,9 +91,7 @@ pub struct CardUpdateRequest {
     pub archived: Option<bool>,
 }
 
-/// Matrix SDK 看板仓储实现
 pub struct MatrixBoardRepository {
-    /// 本地存储的看板列表
     local_boards: Arc<Mutex<Vec<KanbanBoard>>>,
 }
 
@@ -139,13 +129,10 @@ impl BoardRepositoryTrait for MatrixBoardRepository {
             description: description.map(|s| s.to_string()),
             ..Default::default()
         };
-
-        // 保存到本地存储
+        
         let mut boards = self.local_boards.lock().await;
         boards.push(board.clone());
 
-        // TODO: 实际创建 Matrix 房间
-        // 需要使用 MatrixRequest 提交创建房间请求
         log!(
             "Creating board '{}' with description: {:?}",
             name,
@@ -183,24 +170,14 @@ impl BoardRepositoryTrait for MatrixBoardRepository {
         let _room = _client
             .get_room(_room_id)
             .ok_or_else(|| anyhow!("Room not found: {}", _room_id))?;
-
-        // 更新房间名称
+        
         if let Some(name) = updates.name {
-            // 使用 Matrix SDK 更新房间名称
-            // 注意：Matrix SDK 的 Room 类型可能需要使用不同的方法
-            // 这里使用占位实现，实际项目中需要根据 SDK 版本调整
             log!("Updating room name to: {}", name);
-            // TODO: 使用 room.set_name() 或发送状态事件更新房间名称
         }
-
-        // 更新房间描述
+        
         if let Some(description) = updates.description {
             log!("Updating room topic to: {:?}", description);
-            // TODO: 使用 room.set_topic() 或发送状态事件更新房间描述
         }
-
-        // 更新背景颜色需要发送状态事件 (m.room.encryption 等)
-        // TODO: 背景颜色更新需要发送自定义状态事件
 
         Ok(())
     }
@@ -214,14 +191,10 @@ impl BoardRepositoryTrait for MatrixBoardRepository {
     }
 
     async fn get_boards(&self, client: &Client) -> Result<Vec<KanbanBoard>> {
-        // 从 Client 获取所有房间
         let rooms = client.rooms();
 
         let mut boards = Vec::new();
-
-        // 遍历所有房间，筛选可能的看板
-        // 注意：这需要实际实现与 Room 的交互
-        // 目前返回空列表作为占位
+        
         for room in rooms {
             let name = room.name().unwrap_or_default().to_string();
             let board = KanbanBoard {
@@ -236,9 +209,9 @@ impl BoardRepositoryTrait for MatrixBoardRepository {
     }
 }
 
-/// Matrix SDK 列表仓储实现
+
 pub struct MatrixListRepository {
-    /// 本地存储的列表数据
+
     local_lists: Arc<Mutex<Vec<KanbanList>>>,
 }
 
@@ -306,9 +279,7 @@ impl ListRepositoryTrait for MatrixListRepository {
     }
 }
 
-/// Matrix SDK 卡片仓储实现
 pub struct MatrixCardRepository {
-    /// 本地存储的卡片数据
     local_cards: Arc<Mutex<Vec<KanbanCard>>>,
 }
 
@@ -338,8 +309,7 @@ impl CardRepositoryTrait for MatrixCardRepository {
         let _room = client
             .get_room(board_id)
             .ok_or_else(|| anyhow!("Room not found: {}", board_id))?;
-
-        // 卡片事件 ID (使用 UUID 作为占位，实际项目中需要从 Matrix 事件获取)
+        
         let card_id = uuid::Uuid::new_v4().to_string();
 
         let card = KanbanCard {
@@ -353,8 +323,6 @@ impl CardRepositoryTrait for MatrixCardRepository {
         let mut cards = self.local_cards.lock().await;
         cards.push(card.clone());
 
-        // TODO: 实际发送消息到 Matrix 房间
-        // 需要使用 MatrixRequest 提交消息发送请求
         log!("Created card '{}' in board {}", title, board_id);
 
         Ok(card)
@@ -399,9 +367,7 @@ impl CardRepositoryTrait for MatrixCardRepository {
                 card.is_archived = archived;
             }
             card.updated_at = chrono::Utc::now().to_rfc3339();
-
-            // TODO: 实际更新 Matrix 房间中的消息
-            // 需要使用 MatrixRequest 提交消息编辑请求
+            
             log!("Updated card '{}' in board {}", card_id, board_id);
         }
         Ok(())
@@ -443,7 +409,6 @@ impl CardRepositoryTrait for MatrixCardRepository {
     }
 }
 
-/// 仓储工厂，用于创建和管理仓储实例
 pub struct RepositoryFactory {
     pub board_repository: MatrixBoardRepository,
     pub list_repository: MatrixListRepository,
